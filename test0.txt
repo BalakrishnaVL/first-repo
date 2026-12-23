@@ -1,0 +1,1076 @@
+Lohith Sir Notes
+===========================================================
+DevOps Notes DAY1:
+===========================================================
+
+whoami -- check user name details -> user who logged
+
+mkdir = it is used to create a directory
+syntax= mkdir -p directory_name
+
+Eg = mkdir -p siri :it will create a directory in the current directory /
+Eg = mkdir -p /home/ubuntu/dir1/dir1 :it will create a directory balu in the place /home/ubuntu/dir1
+
+-p = checks whether the directory exists or not, if the directory exists it will ignore the error messages. If the directory does not exists it will create a new directory.
+
+touch = is used to create empty files
+Example= touch file1:it will create a empty file in the current directory
+
+touch /home/ubuntu/dir1/file2 :it will create a file in the path /home/ubuntu/dir1
+cd(change directory): it is used to switch from one directory to another directory
+
+cd path_of_directory
+eg; cd/home/ubuntu/dir1 it will switch to the directory /home/ubuntu/dir1
+
+pwd - present working directory: it will display current working directory
+ls : it is used to list files and directories
+eg -> ls display files and directories from the current path
+
+ls  /home/ubuntu/dir1 --> it will display files directories from the path  /home/ubuntu/dir1
+
+ 1  ls
+ 2  pwd
+ 3  mkdir -p dir1
+ 4  mkdir -p /home/ubuntu/dir1
+ 5  cd siri1
+ 6  touch ram
+ 7  cd home/ubuntu
+ 8  touch file1
+ 9  touch /home/ubuntu/siri1/file2
+10  cd /home/ubuntu/siri1
+11  ls /home/ubuntu
+12  cp - copy or take backup file / create duplicate file
+==================================================================================
+ls dir_path   -> it will display the files directories inside the specified directory
+cp source->destination-> it will copy a file from one location to another
+touch filename-> it will create an empty file
+mkdir        --> it will create a directory (folder)
+cat filename --> it will display the content inside a file
+vi file      --> using the vi editor, we can create a new file or add/edit content in an existing file
+===========================================================
+Day2 Class notes:
+===========================================================
+ls -l   ->It will display the files and directories in the long list
+ls -lt  ->Recently created files/directories will appear on top
+Ls -lrt ->Recently created files/directories will be displayed on bottom
+ls -a   ->It will display all (hidden as well as normal files and directories
+=============================================================================
+By using Vi editor we will add the content to the file
+Vi filename
+Press "I" -> it will move to the insert mode and Add some contents
+Press "ESC" to come out of the insert mode
+ i	Insert/edit content
+ Esc	Exit Insert Mode
+:w	it will just save the contents
+:wq	Save and quit
+:q	Quit if there are no unsaved changes
+:q!	Quit without saving changes
+:wq!    save and quit forcefully
+
+cat file_name -> it will display the contents of the file
+
+cp-> it is used to copy the files/directories form source to destination
+Syntax: cp source-path to destination-path
+
+Ex: cp /home/ubuntu/f1/home/ubuntu/balu
+It will copy a file f1 from /home/ubuntu to the path /home/ubuntu/balu
+
+cp-r /home/ubuntu/dir1 /home/ubuntu/balu
+*- r" stands for recursive
+It will copy a directory dir1 from/home/ubuntu to /home/ubuntu/balu
+
+mv -> mv is used to rename the file/directory and also used to move the files/directories from one place to another
+place
+
+Ex: mv filel filez
+ex : mw dir1 dir2
+It will rename a file/directory
+
+Mv dir1 /home/ubuntu/balu
+It will move the directory dirl from the current directory to /home/ubuntu/balu
+mv *txt
+mv *
+===========================================================
+Day3 Class notes:
+===========================================================
+To check/view the file permission ->  ls -l file_name
+to check/view the directory permission  -> ls-ld directory_name
+to check permission of all files and directories -> ls -l
+----------------------------------------------------------------
+Types of permissions
+Character  Permission        Meaning
+r          Read             Read file contents
+w          Write            Modify file contents
+x          Execute          Execute a file
+-          No permission    Permission not granted
+note: The order is always rwx Never change the order.
+======================================================
+d  rwx       rwx       r-x
+   U-user   G-group   O-other
+dev
+ p1 - user
+ p2 - group
+ p5 - group
+test
+ p3 -others
+ p4 -others
+ p6 -others
+Assume p1 will create one file
+In above example p1
+
+I need give all permission for user, read(r) write(w) for group, read(r) for others
+rwx  = user permissions
+rw-  = group permissions
+r--  = others permissions
+-----------------------------------------------------
+User: Read, Write, Execute → rwx
+Group: Read, Write → rw-
+Others: Read only → r--
+
+Permission Value
+Read(r)    4
+Write(w)   2
+Execute(x) 1
+
+rwx 7  = user
+rw= 6  = group
+r = 4  = others
+7-6-4
+
+user(rw). group(rx). other(x)
+     6          5          1
+chmod -it used change permission file or directory
+example : all permission for user, read write for group read for others
+
+chmod 764 filename
+chmod -R 764 directoyname - it will change permission for directory
+example: rw -user, r group , r others
+
+chmod  644 filename
+chmod  -R 644 directoryname
+example : add x -user , remove write permission,
+ 
+chmod u+x,g-w filename
+chmod -R u+x,g-w directoryname
+
+chmod a+u filename - all permission for users
+chmod a+u, a+g, a+o filename--- added all permissions for user, group and others
+chmod a-u,a-g,a-o --- remove all permissions for users, group, others
+chmod a+u
+======================================================
+Day4 class:
+======================================================
+du → how do you Check Disk Usage(Size)of the file or directory
+du -sh filename/directory name
+du → stands for Disk Usage
+s  → stands for size
+h  → stands for Human-readable format
+
+How do you check the size of the system - (disk size)
+df -h   -> it will display size of all the disk drives. (system)
+df -h . -> it will display size of the current drive.
+
+redirect (>)it is used to write the output of one command to a file.
+if the file does not exist, it create a new file and write the output.
+if the file already exists it will overwrite the contents
+example : ls > file_name
+ 
+append (>>): it is used to append the output of a command to end of file.
+if the file exists it will append the output at the end of the file. If the file does not exist,
+it will create a new file and write the output.
+example : ls >> file_name
+
+head : head is command which is used to display first/ topmost n number of lines
+head -10 file_name > it will display first 10 lines
+head -5 file_name  > it will display first 5 lines
+head -14 file_name > it will display first 14 lines
+
+tail: it used display last n number of lines from a file.
+tail -10 file_name> it will display last 10 lines
+tail -5 file_name > it will display last 5 lines
+tail -1 file_name > it will display last 1 line
+
+wc (word count) it is used to count number of words, lines, characters in a file
+wc file_name    > it display number lines, number words , number characters.
+wc -l file_name > it will display number lines from a file.
+wc -w file_name > it will display number words from a file.
+wc -c file_name > it will display total number characters from a file
+
+hostname > it is used to check server name .
+
+hostname -i > it used to check Ip address.
+
+how do you check the version of the Linux
+
+Debian/ubuntu: cat /etc/os-release
+:It is used to check the Debian/Ubuntu OS version
+
+redhat/centOS: lsb_release -a
+It is used to check version details
+Example : uname -a
+ O/P >>>Linux ip-172-31-22-0 7.0.0-1018-aws #19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026 x86_64 GNU/Linux
+Example: cat /etc/os-release
+ O/P >>> PRETTY_NAME="Ubuntu 26.04.1 LTS"
+         NAME="Ubuntu"
+         VERSION_ID="26.04"
+
+echo : echo is used to print the statements
+example : echo "welcome to the devops class"
+==============================================================
+Day5 Class:
+============================================================
+Pipe(|): It is used to pass the output of one command as an input for another command
+Ex: To display line 5 and 6
+syntax: head -6 file name | tail -2
+
+ex: To display line 11 to 15
+syntax: HEAD -15 filename | tail -5
+
+to Copy line 22 to another file
+head -22 file_name | tail -1 > file name
+
+Q: How do you count number of characters in line 17
+head -17 file_name |tail -1 | WC -C
+
+Q: How do you count number of words in line 7 and redirect the output to another file
+head -7 filename | tail -1 | wc -w > new_file
+
+grep: grep is used to search a pattern from the file. It will display the line which contain the pattern
+grep "pattern" filename    -- It is case sensitive, It display the line which contains a pattern
+grep -w "pattern" filename -- It will search for the word "pattern" and display the line if it matches
+
+grep -i "pattern" filename -- It is case insensitive, it will display the line which contain the pattern
+grep -c "pattern" filename -- It will count the number of lines which contain the "pattern" filename
+grep -e "pattern" -e "pattern" filename -- It will search for multiple patterns from the file. It is also called as e grep
+
+grep -l "pattern"    *    -- It will display the files/filename which contains a pattern only form the current directory
+grep -1 -r "pattern" * -- It will display the file name which contain a pattern from current directory as well as sub directory
+grep -L -r "pattern" * -- It will display the file name/ sub directories which does not contain a pattern
+
+grep -i "^pattern" filename -- It will display the line which start with the pattern "name"
+grep -i "pattern$" filename -- It will display the line which ends with the pattern "name"
+
+grep "^$" filename -- It will display empty Lines (cap ^ symbol)
+grep -c "^$" filename -- It will count number of empty lines
+grep -v "pattern" filename -- It will display lines which does not contain a pattern
+grep -n "pattern" filename -- It will display the line which contain a pattern along with line number head -22 filename |
+
+note : anything pattern inside file/ directory/
+==============================================================
+Day6 Class:
+==============================================================
+Sed (steam editor) it is used to perform the below operations
+1. Replace/substitute  the string by another string in a file.
+2. To Delete n no. of lines
+3. To print n no. of lines
+
+Eg. sed 's/linux/windows' filename
+It will replace the string linux By windows only in the console not in a file.
+
+NOTE:
+-i → make the change in the file
+5 → line number 5
+s → substitute/replace
+Linux → old word
+windows → new word
+g → replace all matches in that line
+I → case-insensitive
+Case-insensitive → Treats uppercase and lowercase letters as the same.
+Case-sensitive → Treats uppercase and lowercase letters as different.
+
+sed -i 's/devops//Ig' filename - replace with empty
+
+sed -i's/linux/windows/g' filename - it will replace linux by windows in all lines of a file and it is case sensitive.
+Here-i is used to update the changes in a file.
+
+==========s → substitute/replace=============
+sed -i '5s/linux/windows/Ig' filename -> it will replace the word linux by windows in 5th line and it is case insensitive (I)
+sed -i '2,5s/linux/windows/Ig' filename. -> it will replace word linux by windows from 2nd line to 5th line.
+sed -i -e '5s/linux/windows/Ig' -e '7s/nov/oct/lg' filename -> it will replace linux by windows in 5th line and nov by oct in 7th line.
+Sed -i '$s/linux/windows/Ig' filename -> it will replace linux by windows in last line of a file.
+Sed -i '5s/linux//Ig' filename -> it will delete the word linux in 5th line of a file.
+
+===(P)Display lines or Row====================
+Sed -n '2p'   filename - it will display 2nd line of a file
+Sed -n '2,5p' filename - it will display from 2 to line 5 of a file
+Sed -n '2p;5p'filename - it will display line 2 and line 5
+Sed -n '$p'   filename - it will display last line of a file
+===Delete(D)lines===========
+Sed -i '2d'   filename - it will 2nd line of a file
+Sed -i '2,5d' filename - it will delete from 2nd line to 5th line
+Sed -i '2d;5d'filename - it will delete line 2 and line 5
+sed -i '$d'   filename - it will delete last line.
+sed -i '/^$/d' filename - will delete all empty lines in the file.
+=================================
+ p  = display/print
+ s  = replace string by another string in a file.
+ d  = delete
+ $  = last line
+-i  = change the original file
+-n  = display only requested lines
+ g  = replace all matches in the selected line
+ I  = case-insensitive
+
+==================================
+Day7 Class:
+==========================================
+find :is used to search the path for the specified file.
+
+find . -name filename → It will search for the file in the current path. By default, find is recursive, so it will search upto nth level of subdirectories. It is case-sensitive.
+
+find . -iname filename - it case insensitive it will search the file in the current path
+find / -iname filename - it will search the file in whole server.
+find /home/ubuntu/dir1 -iname file_name - it will search the file in the specified path /home/ubuntu/dir1
+
+list the all files which  was modified 3 months ago?
+find . -type f -mtime -90: It will list all files that were modified within the last 90days.
+find . -type f -mtime +3 : it will list files which was modified 3days ago.
+find . -type f -mtime -3 : It will list files that were modified within the last 3days.
+===============================================
+ Easy way to remember
+-mtime -3 → modified within the last 3 days
+-mtime +3 → modified more than 3 days ago
+-mtime -90 → modified within the last 90 days
+================================================
+find . -type f -mmin -10  : it will display the file created or modified within 10 minutes.
+find . -type f -mmin +10  : it will display the file created or modified before 10 minutes.
+find . -type f -perm 664  : it will list all the files which have the permission 664.
+find . -type f !perm 664  : it will list all the files which don't have the permission 664.
+find . -type f -empty     : it will display only empty files.
+find . -type f -size +2k  : it will display all the files which have size 2K.
+find . -type f -size -2k  : it will display all files which don't have size 2k.
+
+-type f     >> picks only files
+-maxdepth 1 >>search only the current directory
+-----------------------------------------------------------------------------
+find . -maxdepth 1 -type f -mmin -30 : it will display all the files which was modified or created within 30 minutes only from the current directory.
+here   -maxdepth is used to restrict the find command to search in all the nth level sub directories.
+
+find . -maxdeptg 2 -type f -30: it will display all the files which was modified
+or created within 30 minutes only from current directory and 1st level sub directory.
+
+-maxdepth 3 : current dir and 1st & 2nd level sub directory
+
+find all the files which are modified within 30 minutes and delete that files
+find . -type f -mmin -30 | xargs rm -rf
+find . -type f -mmin -30
+find . -type f -mmin -90
+
+xargs :it used to pass group of values in a sequence.
+
+I need to delete file1.c & file2.c
+rm -rf file1
+rm -rf file2
+or
+rm -rf file1 file2 ->if we use the find it will list the file
+===============================================
+Day8 Class
+===============================================
+Cut is used to display the contents in column wise.
+Cut -d " " -f1   filename - It will display the first field.
+Cut -d " " -f1,3 filename - It will display the column 2 and column 3.
+Cut -d " " -f1-3 filename - It will display from column 1 to column 3.
+----------awk -F "space" '{print $column no}' filename ---------------------------------
+awk - It is used to cut the file contents both in column wise as well as the row wise.
+awk -F "" '{print $5}'  filename   - It will print the column five.
+awk -F "" '{print $NF}' filename   - It will print the last column. NF->Number of Fields.
+awk -F "" '{print $(NF-1)}'filename- It will print last but first column.
+awk -F "" '{print $2,$5}' filename - It will print second and fifth column.
+awk -F "" '{print $0}'    filename - It will print all columns of a file.
+---------------------------------------------------------------------------------------
+Row and columns
+awk -F " " 'NR == 1 {print $3}' filename          - It will print column 3 from line-one of a file.
+awk -F " " 'NR == 1, NR == 5 {print $3}' filename - It will print column 3 from line 1 to line 5.
+awk -F " " 'NR == 1 || NR == 5 {print $3}'filename -It will print column 3 from line 1 and line 5
+============================================
+Count the columns
+
+awk -F " " 'NR == 1 {print NF]' filename - Prints the number of columns in line 1 (NF=Number of Fields)
+head -1 filename | awk '(print NF)' -> Same result: takes the 1st line, then counts its columns
+
+awk 'NF>5' filename    - it will display all the lines which is having more than 5 words
+awk 'NF>5' filename    - it will display all the lines which is having less than 5 words
+awk 'NF == 5' filename - it will display all the lines which is equal to 5 words
+awk 'NF != 5' filename - it will display all the lines which is not equal to 5 words
+awk 'NF=5' filename    - it will display all the lines till 5 words, next to that it will not print - from starting it will print all the lines till 5 words including empty lines as well
+====================
+
+Chown - It is used to change the ownership (Username & groupname of file or Directory),to execute chown command we required admin or root permissions.
+
+chown -R username:groupname directoryname - It will change the username & group name for the directory.
+Sudo chown -R groupname directoryname
+Ex :- sudo chown -R ubuntu:ubunutu Devops - it will change the username & group name as ubuntu for the directory.
+
+chown ubuntu:ubuntu filename - It will change the username & group name for the file.
+Chown ubuntu filename - It will change username for the file.
+Chown :ubuntu filename - It will change group name for the file.
+
+Sudo(Sudours) - it is used to execute the command with root permission|
+SUD - super user does
+Ex sudo chown ubuntu :ubuntu filename-
+su -super user _ it is used to switch from once user to another user
+su -ubuntu - it is used to switch ubuntu user.
+su -balu - it is used to switch balu user, but before switching balu user has to exit.
+sudo su - it used to switch root user
+=======================================================
+Day 9 class :
+=======================================================
+add user >>it is used to create a new user
+ adduser balu
+or
+useradd -d / home/username -m username
+-d => directory
+eg: adduser balu_user
+
+passwd: it is used to set or remove the password for the user.
+passwd  username   => use to set the password for the user.
+passwd -d username => use to remove the password.
+
+both operation will handle through route path
+
+How do u check the number of users in a server?
+ cat /etc/passwd | wc -|
+
+Whoạmi
+  it will tell us uer current name
+
+how do u login to remote server
+  by using ssh
+  ssh username@servername
+
+How do u do passwordless connection b/w 2 server
+ under server1 create a ssh keys by using ssh-keygen command.
+ copy this public key and go to server 2, paste this public key in authorized keys file under .ssh folder.
+ next time we login without a password.
+
+
+=================================================
+Day 10 class :
+=================================================
+scp
+scp is used to copy the files from one server to another server. to use scp command, password less connection or pem file is required.
+syntax: scp filename username(second_server)@servername:path -> it will copy a file from one server to another server
+        scp filename username@servername:/path/to/destination
+
+ex : scp file risha@172.31.33.114:/home/risha/ [-R for directory]
+scp -R directory_name risha@172.31.33.114:/home/risha/ -> it will copy a directory from one server to another server
+
+Difference between scp and rsync
+scp: is used to copy the files from one server to another server. while copying, if it stop due to network issues once the system is back,
+it will start copying from the beginning
+rsync: is also same as scp, while copying if it stops due to network issues it will start copying where it was stopped. (once the system was back)
+
+link >> link is a shortcut to a file.
+Two types of link :- 1. soft link | 2. hard link
+
+1.Soft link :- it is also known as symbolic link.
+it is shortcut to a file. if you make any changes in original file it will reflect in link. if the file is deleted then the link does not work.
+syntax: In -s filename linkname
+ex: ln -s file1 link1
+
+2.Hard link :-
+it is shortcut to a file if you make any changes in original file it will reflect in hard link. if I delete the original file, hard link will work. because it points to the i-node of a file (memory address for the file)
+syntax: ln filename linkname
+
+How do you list the process running in a background?
+ps -ef> it will print all the process within the server with more detailed output.
+ps    > it will display all the process of current user.
+ps -e > it will display all the process within the server
+ps -u username >it used to display the process started by the specific user
+
+How do you check specific process is running or not?
+ps -ef |grep -i process_name
+
+How do you kill the process
+kill-9 process-name /Process_ID
+=================================================
+Day 11 class :
+=================================================
+r-4 w-2 x-1 -> For file default the full permission is 666
+
+I need to give the permission rw for user, rw for group, rw for other -> umask 000
+For files     666-000=666
+For directory 777 -000=777
+
+Which means all Permission for User, Group, Other
+umask 012 -777 =765 directory
+umask 012 -666 =654 file
+
+files    =666-012 =654
+directory=777-012 =765
+Note : cannot execute(x) using umask
+
+I need to set default permission as rw for user, rw for group, r for other?
+set file 666-664 = 002
+
+I need to set default permission as rw for user, r for group, r for other
+666-664=022
+
+##In umask 0 means rw
+
+Two types of flavor
+1.Debian /ubuntu :  package manager is apt
+2.centos /red hat : package manger  is yum
+
+sudo apt netstat
+sudo apt install net-tools (installation net tools )
+sudo apt rm package_name  -> to remove installed package
+
+netstat -tulp : here t stands for tcp u, for udp 1 for listening n for port number p for process.
+it used to check all the port number used in the server.
+
+Q.How do you check specific port number is used or not ?
+netstat -tulp | grep portnumber
+netstat -at  : used to check tcp ports
+netstat -a   : used to check listening and open(used)ports or available ports
+netstat -au  : used to check udp ports
+netstat -l   : all listening (used)ports
+
+telnet - terminal network
+telnet is used to connect to a remote server through a specific port (port 23 by default).
+
+telnet<server ip> <port_number>
+ex: telnet 192.168.1.10.8080
+this attempts to connect to port 8080 on server 192.168.1.10
+self note :telnet : used check whether a specific port on a remote server is open and reachable.
+=================================================
+Day 12 class :
+=================================================
+lsof >it is used to list the open files
+Q.List all the files used by the specific process?>syntax: lsof -p processID
+Q.List all the files for specific user?   >>>      syntax: lsof -I -u username
+
+uptime >it used to load average and also used to check current server was up and running.
+it display load average of last 1 min 5 min 15 min
+0 represent no load , 1 represent full load
+
+Q.How do you check from how long the system was up and running ?
+uptime
+
+Q.How do you check other host are reachable or not ? or how do you check other systems are up and running.
+using ping
+to check if remote server are reachable or not  or to check remote server are up & running
+ping servernameip_address
+syntax: ping servername/ip address
+
+curl : curl is used to fetch data from the specific url. it is also to download the files and to upload file for the specific url.
+without a passwordless connect we can connect through curl command
+syntax curl www.google.com
+curl -o sample.txt htts://sample-files.com/downloads/documents/txt/sample.txt
+Wget : it used to download the file from a link
+
+Q.how do you check which process is taking more cpu usage?
+using top command
+
+Q.whichever the process was displaying at the atop , it will utilize more CPU usage.
+
+whoami  - it will display who is the current user.
+whereis - it used to get the path of the command related files.
+ex: whereis ls
+
+Q.how do run the script in background?
+ls &
+
+date: it used to display current date and time.
+
+alias are shortcut for the commands which can save time by reducing amount of typing time. while unalias remove the shortcut for the commands
+ex: alias ll ='ls -lrt'
+
+unalias ll
+
+rm : it is used to remove the files
+========================================
+Day 13 class
+===============================
+
+###: it used to connect to a remote server and check whether port on remote server is open.
+telnet server_ip 22
+
+telnet - terminal networktouch
+telenet is used to connect to a remote server through a specific port.
+telnet<server ip> <port_number>
+ex: telnet 192.168.1.10.8080
+this attempts to connect to port 8080 on server 192.168.1.10
+
+telnet : it is used to check the port number  of the remote server it is available or not .
+syntx telnet ipadress portnumber
+
+=================================================
+Day 14-Shell scripting
+================================================
+ssh -22
+scp - 22
+telnet -23
+https -443
+dns -53
+http :80
+
+how do stop the service gracefully?
+sudo systemctl stop service_name
+or
+sudo service service_name stop
+
+how do you start the service?
+sudo systemctl start service_name
+sudo systemclt restart service name
+
+To check the status of the server -> sudo systemctl status
+=====================================================
+Day 15 Shell scripting -session 1
+===========================
+Shell Scripting:
+echo : echo is used to print the statements
+example : echo "welcome to the devops class"
+
+Q. What are $1 and $2?
+$1 and $2 are positional parameters used to pass arguments to a script from the command line.
+$1 → First argument
+$2 → Second argument
+$3 → Third argument
+
+File Extension: (.sh) is used for shell script files.
+
+Vi filename.sh
+chmod x+u filename.sh
+ls -l filename.sh
+./filename.sh  or /home/ubuntu/filename.sh
+
+my name is Balu and age is 30
+####Print variables using echo:
+echo "my name is $name and age is $age"
+
+Complete Shell Script
+#!/bin/bash --> she bang > mandatory for the first line in shell script.
+name="user1"
+age=23
+echo "my name is $name and age is $age"
+
+Q.how do you pass arguments to shell script?
+while executing the script we will pass arguments by separating with spaces.
+we can read the arguments as first arguments as $1, second by $2, third by $3 and so on ..
+
+$1 : First argument.
+$2 : Second argument
+$0 > name of script or we called command
+$# > it will display the total no of arguments passed to the script
+$* > all arguments stored in string format
+$@ > all arguments stored in array
+$$ > process ID of current running process
+$! > process ID of last command went into the background
+$? > it used to check the status of last command executed. it will display 0 zero if the command was success.
+it will display non- zero value if the command was failed.
+
+
+conditional statements
+if statement : if it true it will execute-it false,then it will skip the statement.
+if [condition]
+then
+statement
+fi
+------------------------------------------------------
+if else : here if i want to execute both true and false
+if [condition]
+   then
+   statement1
+   else
+   staement2
+   fi
+------------------------------------------------------
+nested if : multiple if statements
+if [condition1]
+ then
+ statement 1
+ elif [condition 2]
+ then
+ statement 2
+ elif [condition 3]
+ then
+ statement 3
+ else
+ statement 4
+ fi
+----------------------------------------------------
+Q write a program whether given number is 5 or not
+Inter  String  description
+-eq     ==      equal
+-ne     !=      not equal
+-gt     >       greater
+-ge     >=      greater then or equal to
+-lt     <       lesser
+-le     <=      lesser then or equal to
+
+Q. write a script to find whether the given path is a file order a directory or a link or it dos not exist
+
+assignment : write program to find largest of two numbers and whether  the given number is even or odd number.
+----------------
+Q: What are $1 and $2 in shell scripting?
+Answer: "$1 and $2 are positional parameters used to pass command-line arguments to a shell script.
+$1 represents the first argument, and $2 represents the second argument."
+
+Zip and unzip
+tar -xvf zipfilename  : is used to unzip the file
+tar -cuf filename.tar myfolder/ : is used to zip the file
+=================================================
+Day 16
+============================================
+Q. Write a script to addition two numbers.
+#!/bin/bash
+echo "Enter the number1:"
+read num1
+echo "Enter the number2:"
+read num2
+result=`expr $num1 + $num2`
+echo "The Addition is  $result"
+-----------------------------------
+#!/bin/bash
+echo "Enter the number1:"
+read num1
+echo "Enter the number2:"
+read num2
+echo "add =`expr $num1 + $num2`"
+echo "mult=`expr $num1 \\\* $num2`"
+echo "sub =`expr $num1 - $num2`"
+echo "div =`expr $num1 / $num2`"
+
+Looping statement:
+when ever we will execute the set of statement repeatedly we will use looping statement.
+1. while loop
+2. for loop
+3. do while
+syntax : while loop is used to check condition before entering the loop this is called entry controlled loop.
+while [ condition ]
+do
+statement
+done
+Note: here body of the loop will execute only when condition is true, if condition is false the statement will never execute.
+--------------------------------------------------------------------
+Q. write a script to print from 1 to n number. read n from the user.
+#!/bin/bash
+echo "enter the number"
+read num
+i=1
+while [ $i -le $num ]
+do
+        echo $i
+        i=`expr $i + 1`
+done
+==================================================
+day 16 Thursday 10th Dec  -session 2
+==============================================
+Q1.Write a script to find the factorial of first n numbers.
+#!/bin/bash
+echo "enter the value of n"
+read n
+fact=1
+while [ $n -gt 0]
+do
+fact='expr $fact \* $n'
+n='expr $n - 1'
+done
+echo "The factorial of the given number is $fact"
+---------------------------------------
+Q2.>Write a script to find number of characters in each line of a file.
+#!/bin/bash
+echo "Enter file to check number char in each line of file"
+read file
+while read line
+do
+   eacho "$line" |wc -c
+done<$file
+
+Note :While will read the content line by line it will work iteration process and it will never fetch all at a time
+Syntax:
+while read variable name
+do
+statement
+Done<filename
+
+###-Assignment-#####--------------------------------
+Q>Write a script to display the employee name if salary is greater than 20,000
+Q>Want to display vehicle which is in red in color
+Q>display list vehicle name and model whose price is 1lakh
+
+================================
+Day 17 - session 3
+---------------------------------------
+Q1.Write a script to reverse the content of the file.
+steps below
+to read line
+to find the total number of line in a file
+display the last line using head and tail
+4. we will decrement the count value
+5. repeat and step 3 and step 4 until line count >0
+------------------------------------------------
+echo "enter the file name"
+read filename
+Read -p "Enter the file name : " filename
+
+Q1.Write a script to display the filenames if they contain pattern
+Q2.Write a script to display the filenames if they contain pattern
+grep -I-r "pattern" +
+
+step 1 read the pattern
+step 2 list the filename which contain the pattern & copy file to some file.
+step 3 if no file match the pattern then display as "Not Found" otherwise display file names.
+
+echo $? : it is used to check previous command is success or not.
+
+###Assignment#####
+write a script to check given number is prime or not
+write a script to display the filenames if they contain pattern using file content is there or not using cat filename  | wc -l
+----------------------------------------------------------
+=====================================
+Day 18
+=====================================
+Write a script to reverse the content of the file
+step 1 to read line
+step 2 to find the total number of line in a file.
+step 3 display the last line using head and tail
+step 4 we will decriment the count value
+step 5 repeat and step3 and step 4 until line count > d
+
+$ cat rev.sh #reverse the list or colum / row
+#!/bin/bash
+read -p "Enter the file name:" filename
+count=`cat $filename | wc -l`
+while [ $count -gt 0 ]
+do
+ head -$count $filename | tail -1
+ count=&#32;expr $count - 1
+done
+------------------------------------------------
+echo "Enter the total number of lines:" filename
+read line
+count=0
+while [ $count | wc -l ]
+-----------------------------------------------
+#!/bin/bash
+#### Reverse the lines of a file#######
+read -p "Enter the file name: " filename
+count=$(cat "$filename" | wc -l)
+while [ $count -gt 0 ]
+do
+    head -n "$count" "$filename" | tail -n 1
+    count=$(expr $count - 1)
+done
+==================================================================
+ Assignment
+Q1.write a script to check given number is prime or not.
+
+Q2.write a script to display the filenames if they contain pattern using file content is there or not using cat filename | wc -l
+#!/bin/bash
+read -p "enter the pattern" filename
+grep -r -l "$pattern" * > output3
+if [ $? -eq 0]
+then
+echo "Below files contain the pattern"
+cat output3
+else
+echo "$pattern was not found in any file"
+fi
+
+================
+Day19:- DEC:14th
+================
+
+For loop syntax :
+For variable_name in array_name
+do
+statement 
+done
+-----------------------------------------
+Q1.write script to find the sum of all the elements in array.
+ubuntu@ip-172-31-22-0:~$ cat file1.sh 
+#!/bin/bash
+
+num="10 20 30 40 50"
+sum=0
+for n in $num
+do 
+        sum=`expr $n + $sum`
+done
+
+
+Q2.write script to find factorial for each value in the given set of numbers.
+ubuntu@ip-172-31-22-0:~$ cat file2.sh
+#!/bin/bash
+
+num="2 3 4"
+for n in $num
+do
+fact=1
+temp=$n
+while [ $n -gt 0 ]
+do 
+        fact=`expr $fact \* $n`
+        n=`expr $n - 1`
+
+done
+ echo "factorial of $temp is $fact"
+done
+-----------------------------------------
+#!/bin/bash
+
+for n in $@
+do
+fact=1
+temp=$n
+while [ $n -gt 0 ]
+do 
+        fact=`expr $fact \* $n`
+        n=`expr $n - 1`
+
+done
+ echo "factorial of $temp is $fact"
+done
+------------------------------------------
+#!/bin/bash
+
+for n in $*
+do
+fact=1
+temp=$n
+while [ $n -gt 0 ]
+do
+        fact=`expr $fact \\\* $n`
+        n=`expr $n - 1`
+
+done
+ echo "factorial of $temp is $fact"
+done
+===============================
+Dec15 classs
+
+write a script to find the disk usage if memory reached threshold value then it has to sent to mail notifcation 
+#!/bin/bash
+memory=`df -h .| awk ' NR==2 { print $5 } ' | sed "s/%//g"`
+if [ $memory -lt 70 ]
+then
+        echo "Memory reached threshold value"
+        echo -e "To:balu.v25v@gmail.com \nSubject: Disk usage Alert \n\n Disk usage ($memory% ) memory reached 
+        threshld value." | sendmail balu.v25v@gmail.com
+fi
+-------------------------------------------------------------
+#!/bin/bash
+threshold=80
+usage=$(df -h / | awk 'NR==2 {print $5}' | cut -d '%' -f1)
+if [ $usage -ge $threshold ]
+then
+    echo "Alert: Disk usage reached $usage%" | mail -s "Disk Alert" admin@gmail.com
+else
+    echo "Disk usage is normal: $usage%"
+fi
+--------------------------------------------------------------------------------------------------
+
+write a script to rename all the text files into the python file
+#!/bin/bash
+for file in *.txt
+do
+    if [ -f "$file" ]
+    then
+        mv "$file" "${file%.txt}.py"
+    fi
+done
+echo "All text files renamed to Python files"
+
+=================================================================
+Dec16
+crontab---used to schedule commands or scripts to run automatically at specified times and intervals. 
+
+crontab
+* * * * * path of the file
+1st field represents minutes: 1* (* represents every minutes)
+Ex 05 means 5th minute
+
+#crontab : it scheduler which is used to schedule the scripts in linux 
+
+crontab -e  modify or edit the script 
+crontab -l  to list the script 
+
+EDITOR=nano crontab -e 
+
+
+2nd field represents hour  (0-23) (* represents every hour)
+3rd filed represents date  (0-31) (* represents every day)
+4th field represents month (1-12) (* represents every month)
+5th field represents day of the week(* represents every day)
+
+00 for sunday 
+01 for monday
+02 for tues
+03 for wed
+04 for thu
+05 for fri
+06 for sat
+
+01- 04 it will fetch the day from monday yo thrusday
+01 , 04 it will fetch the day monday and thrusday only 
+
+ex: 
+Q1. 1 want to run the script on 8th september at 10:15pm 
+
+*    *   *   *   *         
+min hour day month
+15  22   08  09  * /home/ubuntu/filename.sh
+
+Q2.we have to excute script for 30 minutes on friday 
+
+
+*/30 * * * 05 /home/ubintu/filename.sh
+
+
+crontab -e : modify or edit crontab (choose 1. nano )
+crontab -1 :  list scheduled cron jobs
+========================================================
+
+DEC 21
+
+Github account creation lab
+1. What is a Version Control Tool?
+Purpose: In companies, source code is stored in a central or remote place so that team members can easily access it whenever required.
+
+A version control tool is a central/remote place where project-related files and directories are stored, 
+allowing anyone who needs the source code to access it easily.
+
+Configured a new GitHub account and githu key setup/ key features  
+ 
+================================================================================================
+
+Dec 22 - github continue 
+
+
+Git : Git is a vsersion control tool which is used to track of projected releated files and directory
+
+1.gitclone : is used to clone the repo from the remote server to the local server for the first time.
+syntax : git clone url of the repo
+
+2.git init :it used to initialize the git repo
+git init 
+
+3.git architecture (git workflow):it consist of three stages
+stage1: workspace : it is place where we edit project related files and directories 
+stage2: staging area : it is a intermediate area where we save the changes
+stage3: git repo : here version of files will be tracked after running link git commit files will move to the git repo  
+
+git status: it is used to check whetheer the files are in workspace or staging area or in git repo.
+syntax: git status
+
+git add : used to move files from workspace to stagging area
+syntax : git add filename it will move specifica file to the stagging area
+
+git add . (all the files move to stagging area )
+
+git commit : it is used to move the files from stagging area to local git repo
+syntax: git commit -m "commit msg"
+
+git push : it is used to push the changes from local repo to the remote repo
+syntax : git push url_of _repo branch_name (git push orgin main)
+
+------------------------------------------------------------------------------
+
+git log - displays a Git repository's commit history in reverse order, showing the commit detail, author, date, and commit message for each change
+
+
+
+
+
